@@ -2,9 +2,16 @@ pipeline {
     agent any
 
     stages {
-        stage('Hello') {
+
+        stage('Checkout') {
             steps {
-                echo 'Jenkins is working!'
+                echo 'Source code retrieved'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'docker --version'
             }
         }
     }
